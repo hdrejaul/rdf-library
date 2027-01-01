@@ -305,6 +305,8 @@
       </select>
       <select id="tagFilter" class="field" aria-label="স্ট্যাটাস ফিল্টার">
         <option value="">সব স্ট্যাটাস</option>
+        <option value="ch341a-ok">✅ CH341A সাপোর্ট করে</option>
+        <option value="ch341a-no">❌ CH341A না (NAND)</option>
         <option value="cleaned">পাসওয়ার্ড ক্লিন</option>
         <option value="donor">Donor ART</option>
         <option value="warn">সতর্কতা নোট</option>
@@ -392,6 +394,8 @@
       if (size === '4' && it.sizeMB !== 4) return false;
       if (size === 'mid' && (it.sizeMB < 8 || it.sizeMB > 32)) return false;
       if (size === 'nand' && it.sizeMB < 64) return false;
+      if (tag === 'ch341a-ok' && !it.ch341a) return false;
+      if (tag === 'ch341a-no' && it.ch341a) return false;
       if (tag === 'cleaned' && !it.isCleaned) return false;
       if (tag === 'donor' && !it.isDonorArt) return false;
       if (tag === 'warn' && !it.isWarning) return false;
@@ -456,6 +460,10 @@
       const pathSub = showPath ? `<span class="item-sub">${esc(it.relPath)}</span>` : '';
       const badges = renderBadges(it);
 
+      const chBadge = it.ch341a
+        ? `<span class="badge ok" title="${esc(it.ch341aNote || 'CH341A সাপোর্ট করে')}">✅ CH341A OK</span>`
+        : `<span class="badge danger" title="${esc(it.ch341aNote || 'CH341A সাপোর্ট করে না')}">❌ CH341A না</span>`;
+
       let html = `
         <tr class="data-row">
           <td>
@@ -470,7 +478,8 @@
           <td class="num">${esc(fmtBytes(it.sizeBytes))}</td>
           <td class="hide-sm"><div class="badges">${badges}</div></td>
           <td class="actions-cell">
-            <div class="row-actions">
+            <div class="row-actions" style="align-items:center;">
+              ${chBadge}
               <a class="btn sm primary" href="${esc(dlUrl)}" target="_blank" rel="noopener">ডাউনলোড</a>
               <button class="btn sm" type="button" data-sha="${esc(it.sha256)}">SHA256</button>
               <button class="btn sm" type="button" data-note="${esc(it.relPath)}">${isOpen ? 'লুকান' : 'নোট'}</button>
@@ -484,6 +493,7 @@
           <tr class="note-row">
             <td colspan="4">
               <div><strong>টাইপ:</strong> ${esc(it.type)} &nbsp;|&nbsp; <strong>ব্র্যান্ড:</strong> ${esc(it.brand)}</div>
+              <div><strong>CH341A:</strong> ${esc(it.ch341aNote || (it.ch341a ? 'সাপোর্ট করে' : 'সাপোর্ট করে না'))}</div>
               <div><strong>পাসওয়ার্ড স্ট্যাটাস:</strong> ${esc(it.passwordStatus)}</div>
               <div><strong>নোট:</strong> ${esc(it.note)}</div>
               <div><strong>SHA-256:</strong> <code>${esc(it.sha256)}</code></div>
@@ -608,7 +618,9 @@
         document.getElementById('releaseBadge').textContent = `Release: ${owner}/${repo}@${tag}`;
 
         const topFolders = new Set(allItems.map(i => i.relPath.split('/')[0])).size;
-        statsLine.textContent = `${data.totalFiles}টি ফুল .bin ডাম্প · ${topFolders}টি মূল ফোল্ডার · ${data.totalMB} MB · 0 Threats`;
+        const chOk = allItems.filter(i => i.ch341a).length;
+        const chNo = allItems.length - chOk;
+        statsLine.textContent = `${data.totalFiles}টি ফুল .bin ডাম্প · ✅ ${chOk} CH341A OK · ❌ ${chNo} NAND · ${topFolders} মূল ফোল্ডার · ${data.totalMB} MB`;
 
         if (window.location.hash) currentPath = decodeURIComponent(window.location.hash.slice(1));
         render();

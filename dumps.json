@@ -22,7 +22,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": true,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q16 / 16Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q16 / 16Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "D-Link",
@@ -38,7 +41,10 @@
       "isDonorArt": false,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "D-Link",
@@ -54,7 +60,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "D-Link",
@@ -70,7 +79,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Digisol",
@@ -86,7 +98,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q16 / 16Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q16 / 16Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "FiberHome",
@@ -102,7 +117,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "FiberHome",
@@ -118,7 +136,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "FiberHome",
@@ -134,7 +155,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q128 / 128Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q128 / 128Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "GreenPacket",
@@ -150,7 +174,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": true
+      "isNand": true,
+      "ch341a": false,
+      "ch341aChip": "NAND+OOB Flash",
+      "ch341aNote": "CH341A সাপোর্ট করে না — RT809H, XGecu T48/T56 বা TNM5000 লাগবে"
     },
     {
       "brand": "Huawei",
@@ -166,7 +193,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q16 / 16Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q16 / 16Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Huawei",
@@ -182,7 +212,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Huawei",
@@ -198,7 +231,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": true
+      "isNand": true,
+      "ch341a": false,
+      "ch341aChip": "NAND+OOB Flash",
+      "ch341aNote": "CH341A সাপোর্ট করে না — RT809H, XGecu T48/T56 বা TNM5000 লাগবে"
     },
     {
       "brand": "iBall",
@@ -214,7 +250,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Kasda",
@@ -230,7 +269,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Kasda",
@@ -246,7 +288,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Kasda",
@@ -262,7 +307,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Linksys",
@@ -278,7 +326,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Mercusys",
@@ -294,7 +345,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q80 / 8Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q80 / 8Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Netgear",
@@ -310,7 +364,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Netis",
@@ -326,7 +383,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Sagemcom",
@@ -342,7 +402,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Sagemcom",
@@ -358,7 +421,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Sagemcom",
@@ -374,7 +440,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": true
+      "isNand": true,
+      "ch341a": false,
+      "ch341aChip": "NAND+OOB Flash",
+      "ch341aNote": "CH341A সাপোর্ট করে না — RT809H, XGecu T48/T56 বা TNM5000 লাগবে"
     },
     {
       "brand": "Technicolor",
@@ -390,7 +459,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Tenda",
@@ -406,7 +478,10 @@
       "isDonorArt": false,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Tenda",
@@ -422,7 +497,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Tenda",
@@ -438,7 +516,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Tenda",
@@ -454,7 +535,10 @@
       "isDonorArt": false,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q80 / 8Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q80 / 8Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Tenda",
@@ -470,7 +554,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q16 / 16Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q16 / 16Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Tenda",
@@ -486,7 +573,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q16 / 16Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q16 / 16Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Tenda",
@@ -502,7 +592,10 @@
       "isDonorArt": false,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q80 / 8Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q80 / 8Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "Tenda",
@@ -518,7 +611,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TOTOLINK",
@@ -534,7 +630,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -550,7 +649,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": true
+      "isNand": true,
+      "ch341a": false,
+      "ch341aChip": "NAND+OOB Flash",
+      "ch341aNote": "CH341A সাপোর্ট করে না — RT809H, XGecu T48/T56 বা TNM5000 লাগবে"
     },
     {
       "brand": "TP-Link",
@@ -566,7 +668,10 @@
       "isDonorArt": false,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -582,7 +687,10 @@
       "isDonorArt": false,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -598,7 +706,10 @@
       "isDonorArt": false,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -614,7 +725,10 @@
       "isDonorArt": false,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -630,7 +744,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -646,7 +763,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q128 / 128Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q128 / 128Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -662,7 +782,10 @@
       "isDonorArt": false,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -678,7 +801,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -694,7 +820,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -710,7 +839,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -726,7 +858,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q16 / 16Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q16 / 16Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -742,7 +877,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q16 / 16Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q16 / 16Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -758,7 +896,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -774,7 +915,10 @@
       "isDonorArt": false,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -790,7 +934,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -806,7 +953,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -822,7 +972,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -838,7 +991,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -854,7 +1010,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -870,7 +1029,10 @@
       "isDonorArt": true,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -886,7 +1048,10 @@
       "isDonorArt": true,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -902,7 +1067,10 @@
       "isDonorArt": false,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -918,7 +1086,10 @@
       "isDonorArt": false,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -934,7 +1105,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -950,7 +1124,10 @@
       "isDonorArt": true,
       "isCleaned": true,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -966,7 +1143,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q80 / 8Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q80 / 8Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -982,7 +1162,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "TP-Link",
@@ -998,7 +1181,10 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q64 / 64Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
       "brand": "ZyXEL",
@@ -1014,7 +1200,12 @@
       "isDonorArt": false,
       "isCleaned": false,
       "isWarning": false,
-      "isNand": false
+      "isNand": false,
+      "ch341a": true,
+      "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
+      "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     }
-  ]
+  ],
+  "ch341aSupported": 59,
+  "ch341aUnsupported": 4
 }
