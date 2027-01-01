@@ -1,0 +1,44 @@
+name: Sync Release Dumps to Website
+
+on:
+  release:
+    types: [published, edited, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-release-dumps
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync Release v1.0.0 assets to dumps.json, manifest.csv, SHA256SUMS.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RELEASE_TAG: v1.0.0
+        run: node .github/scripts/sync_release.mjs
+
+      - name: Commit and push updated indexes
+        run: |
+          if [ -n "$(git status --porcelain dumps.json manifest.csv SHA256SUMS.txt)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add dumps.json manifest.csv SHA256SUMS.txt
+            git commit -m "chore: auto-sync release v1.0.0 index"
+            git push
+          else
+            echo "No index changes needed."
+          fi
