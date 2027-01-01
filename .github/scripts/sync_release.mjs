@@ -81,25 +81,31 @@ export function classifyFileName(fileName) {
   let stem = fileName.replace(/\.bin$/i, '');
   // Strip trailing _dump_4MB / _4MB / _dump / _NAND etc.
   stem = stem
-    .replace(/[_-]dump([_-]\d+MB)?([_-]NAND)?$/i, '')
-    .replace(/[_-]\d+MB([_-]NAND)?$/i, '')
-    .replace(/[_-]NAND$/i, '')
-    .replace(/^[-_]+|[-_]+$/g, '');
+    .replace(/[_.-]dump([_.-]\d+MB)?([_.-]NAND)?$/i, '')
+    .replace(/[_.-]\d+MB([_.-]NAND)?$/i, '')
+    .replace(/[_.-]NAND$/i, '')
+    .replace(/^[-_.\s]+|[-_.\s]+$/g, '');
 
-  const parts = stem.split('_').filter(Boolean);
   let brand = null;
   let folder = stem;
 
-  // 1. Check explicit known brand prefix: e.g. TP-Link_WR840Nv7
-  if (parts.length >= 2) {
-    const firstKey = parts[0].toLowerCase();
-    if (KNOWN_BRANDS.has(firstKey)) {
+  // 1. Check explicit known brand prefix separated by _, ., space, or -
+  const brandSepMatch = stem.match(/^([A-Za-z][A-Za-z0-9-]*?)[_.\s-]+(.+)$/);
+  if (brandSepMatch) {
+    const candidate = brandSepMatch[1];
+    const rest = brandSepMatch[2];
+    const firstKey = candidate.toLowerCase();
+    // Handle multi-part hyphenated brands like TP-Link or D-Link first
+    const hyphenMatch = stem.match(/^(tp-link|d-link|v-sol|b-link)[_.\s-]+(.+)$/i);
+    if (hyphenMatch) {
+      brand = KNOWN_BRANDS.get(hyphenMatch[1].toLowerCase());
+      folder = hyphenMatch[2];
+    } else if (KNOWN_BRANDS.has(firstKey)) {
       brand = KNOWN_BRANDS.get(firstKey);
-      folder = parts.slice(1).join('_');
-    } else if (/_dump_/i.test(fileName) && /^[A-Za-z][A-Za-z0-9-]{1,15}$/.test(parts[0])) {
-      // Allow brand-new brand prefix when user follows Brand_Model_dump_Size.bin
-      brand = parts[0];
-      folder = parts.slice(1).join('_');
+      folder = rest;
+    } else if (/_dump_/i.test(fileName) && /^[A-Za-z][A-Za-z0-9]{1,15}$/.test(candidate)) {
+      brand = candidate;
+      folder = rest;
     }
   }
 
@@ -205,6 +211,7 @@ async function main() {
   const dumpsPath = path.join(repoRoot, 'dumps.json');
   const existingData = JSON.parse(fs.readFileSync(dumpsPath, 'utf8'));
   const existingByFile = new Map(existingData.items.map((it) => [it.file, it]));
+  const existingBySha = new Map(existingData.items.map((it) => [it.sha256, it]));
   const assetNames = new Set(assets.map((a) => a.name));
 
   const nextItems = [];
@@ -246,6 +253,7 @@ async function main() {
       ? 'CH341A সাপোর্ট করে না — RT809H, XGecu T48/T56 বা TNM5000 লাগবে'
       : `CH341A সাপোর্ট করে (${ch341aChip}; চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)`;
 
+    const dupOf = existingBySha.get(sha256);
     const entry = {
       brand,
       folder,
@@ -255,11 +263,13 @@ async function main() {
       sizeBytes: asset.size,
       sizeMB,
       passwordStatus: 'Auto-synced from Release (verify before flashing)',
-      note: `Auto-indexed from GitHub Release ${tag} — verify model/version & clean any owner config before flashing`,
+      note: dupOf
+        ? `WARNING: Exact SHA-256 duplicate of ${dupOf.relPath} — safe to remove duplicate from Release ${tag}`
+        : `Auto-indexed from GitHub Release ${tag} — verify model/version & clean any owner config before flashing`,
       sha256,
       isDonorArt: /donorART/i.test(asset.name),
       isCleaned: false,
-      isWarning: false,
+      isWarning: Boolean(dupOf),
       isNand,
       ch341a,
       ch341aChip,
