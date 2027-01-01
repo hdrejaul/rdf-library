@@ -301,12 +301,9 @@
         <option value="small">1–2 MB</option>
         <option value="4">4 MB</option>
         <option value="mid">8–16 MB</option>
-        <option value="nand">NAND (132 MB+)</option>
       </select>
       <select id="tagFilter" class="field" aria-label="স্ট্যাটাস ফিল্টার">
         <option value="">সব স্ট্যাটাস</option>
-        <option value="ch341a-ok">✅ CH341A সাপোর্ট করে</option>
-        <option value="ch341a-no">❌ CH341A না (NAND)</option>
         <option value="cleaned">পাসওয়ার্ড ক্লিন</option>
         <option value="donor">Donor ART</option>
         <option value="warn">সতর্কতা নোট</option>
@@ -635,9 +632,7 @@
         document.getElementById('releaseBadge').textContent = `Release: ${owner}/${repo}@${tag}`;
 
         const topFolders = new Set(allItems.map(i => i.relPath.split('/')[0])).size;
-        const chOk = allItems.filter(i => i.ch341a).length;
-        const chNo = allItems.length - chOk;
-        statsLine.textContent = `${data.totalFiles}টি ফুল .bin ডাম্প · ✅ ${chOk} CH341A OK · ❌ ${chNo} NAND · ${topFolders} মূল ফোল্ডার · ${data.totalMB} MB`;
+        statsLine.textContent = `${data.totalFiles}টি CH341A SPI .bin ডাম্প (1–16 MB) · ${topFolders} মূল ফোল্ডার · ${data.totalMB} MB · 0 Threats`;
 
         if (window.location.hash) currentPath = decodeURIComponent(window.location.hash.slice(1));
         render();

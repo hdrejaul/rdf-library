@@ -3,10 +3,10 @@
   "defaultOwner": "hdrejaul",
   "defaultRepo": "rdf-library",
   "generatedAt": "2027-01-01",
-  "totalFiles": 63,
-  "totalBytes": 1017118720,
-  "totalMB": 970,
-  "brandCount": 17,
+  "totalFiles": 59,
+  "totalBytes": 320864256,
+  "totalMB": 306,
+  "brandCount": 16,
   "items": [
     {
       "brand": "D-Link",
@@ -161,25 +161,6 @@
       "ch341aNote": "CH341A সাপোর্ট করে (25Q128 / 128Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
-      "brand": "GreenPacket",
-      "folder": "GreenPacket_DT-350",
-      "file": "DT-350_dump_132MB_NAND.bin",
-      "relPath": "GreenPacket_DT-350/DT-350_dump_132MB_NAND.bin",
-      "type": "NAND+OOB Dump (132MB)",
-      "sizeBytes": 138412032,
-      "sizeMB": 132,
-      "passwordStatus": "No user password found (clean / factory defaults)",
-      "note": "CORRECTED LABEL (source wrongly said DT-360!): binary URL greenpacket.com/DT350/version.txt; vendor default Gemtek OpenWrt hashes intact",
-      "sha256": "667c2172448d413dae08aaafc9ee50c55ec908b4bb37b76644b717d70694d5e8",
-      "isDonorArt": false,
-      "isCleaned": false,
-      "isWarning": false,
-      "isNand": true,
-      "ch341a": false,
-      "ch341aChip": "NAND+OOB Flash",
-      "ch341aNote": "CH341A সাপোর্ট করে না — RT809H, XGecu T48/T56 বা TNM5000 লাগবে"
-    },
-    {
       "brand": "Huawei",
       "folder": "HG523",
       "file": "HG523_PTCL_dump_2MB.bin",
@@ -216,25 +197,6 @@
       "ch341a": true,
       "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
       "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
-    },
-    {
-      "brand": "Huawei",
-      "folder": "HG8245Q2",
-      "file": "HG8245Q2_1029A_dump_264MB_NAND.bin",
-      "relPath": "Huawei/HG8245Q2/HG8245Q2_1029A_dump_264MB_NAND.bin",
-      "type": "NAND+OOB Dump (264MB)",
-      "sizeBytes": 276824064,
-      "sizeMB": 264,
-      "passwordStatus": "No user password found (clean / factory defaults)",
-      "note": "Verified: modelName=HG8245Q2, hardVer=1029.A, softVer=V3R017C10S138 (MX30LF2G18AC 264MB NAND)",
-      "sha256": "e77a28d417f0f404b0622f82e752c1e3d95e2775db004d2a2b57238b1e752b1f",
-      "isDonorArt": false,
-      "isCleaned": false,
-      "isWarning": false,
-      "isNand": true,
-      "ch341a": false,
-      "ch341aChip": "NAND+OOB Flash",
-      "ch341aNote": "CH341A সাপোর্ট করে না — RT809H, XGecu T48/T56 বা TNM5000 লাগবে"
     },
     {
       "brand": "iBall",
@@ -427,25 +389,6 @@
       "ch341aNote": "CH341A সাপোর্ট করে (25Q64 / 64Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
     },
     {
-      "brand": "Sagemcom",
-      "folder": "Fast4315N",
-      "file": "Fast4315N_PTCL_dump_136MB_NAND.bin",
-      "relPath": "Sagemcom/Fast4315N/Fast4315N_PTCL_dump_136MB_NAND.bin",
-      "type": "NAND+OOB Dump (136MB)",
-      "sizeBytes": 142606336,
-      "sizeMB": 136,
-      "passwordStatus": "No user password found (clean / factory defaults)",
-      "note": "Verified: Broadcom BCM63381, F@ST4315N PTCL (GD5F1GQ4UB ECC_EN 136MB NAND)",
-      "sha256": "3f87bc0bdc6b714a6476e469a01ee5fbdea79ef85c5499935b25d2d718990598",
-      "isDonorArt": false,
-      "isCleaned": false,
-      "isWarning": false,
-      "isNand": true,
-      "ch341a": false,
-      "ch341aChip": "NAND+OOB Flash",
-      "ch341aNote": "CH341A সাপোর্ট করে না — RT809H, XGecu T48/T56 বা TNM5000 লাগবে"
-    },
-    {
       "brand": "Technicolor",
       "folder": "Technicolor_TD5130v1",
       "file": "TD5130v1_dump_4MB.bin",
@@ -634,25 +577,6 @@
       "ch341a": true,
       "ch341aChip": "25Q32 / 32Mbit SPI NOR (3.3V)",
       "ch341aNote": "CH341A সাপোর্ট করে (25Q32 / 32Mbit SPI NOR (3.3V); চিপ ১.৮V হলে অ্যাডাপ্টার লাগবে)"
-    },
-    {
-      "brand": "TP-Link",
-      "folder": "AX6000v1_EU",
-      "file": "AX6000v1_EU_dump_132MB_NAND.bin",
-      "relPath": "TP-Link/AX6000v1_EU/AX6000v1_EU_dump_132MB_NAND.bin",
-      "type": "NAND+OOB Dump (132MB)",
-      "sizeBytes": 138412032,
-      "sizeMB": 132,
-      "passwordStatus": "No user password found (clean / factory defaults)",
-      "note": "Verified: Archer AX6000, product_ver=1.0.0, special_id=45550000 (EU), S34ML01G2 TSOP48",
-      "sha256": "d4edd7f2f97f43ddfd73b7618620340a66e35e2d6094f0d44ef999174d6226f2",
-      "isDonorArt": false,
-      "isCleaned": false,
-      "isWarning": false,
-      "isNand": true,
-      "ch341a": false,
-      "ch341aChip": "NAND+OOB Flash",
-      "ch341aNote": "CH341A সাপোর্ট করে না — RT809H, XGecu T48/T56 বা TNM5000 লাগবে"
     },
     {
       "brand": "TP-Link",
@@ -1207,5 +1131,5 @@
     }
   ],
   "ch341aSupported": 59,
-  "ch341aUnsupported": 4
+  "ch341aUnsupported": 0
 }
