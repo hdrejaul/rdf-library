@@ -1,0 +1,11 @@
+# Large binary dumps are hosted via GitHub Releases (not git history)
+*.bin
+*.BIN
+*.zip
+*.rar
+*.7z
+# Local private portal & credentials must never be pushed to GitHub
+_portal/
+Start_Dump_Portal.bat
+.DS_Store
+Thumbs.db

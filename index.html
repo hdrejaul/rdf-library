@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Router Dump Cloud — ফোল্ডার লাইব্রেরি</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #172136;
+      --border: #25334d;
+      --text: #e6edf7;
+      --muted: #93a4be;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --ok: #34d399;
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --info-bg: rgba(56, 189, 248, 0.14);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans Bengali", "Nirmala UI", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #13223d 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .title h1 { font-size: clamp(1.25rem, 2.5vw, 1.7rem); font-weight: 700; }
+    .title p { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #051323; border-color: transparent; }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .btn.sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 7px; }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-box { flex: 1 1 250px; }
+
+    .field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .field:focus { border-color: var(--accent); }
+
+    select.field {
+      width: auto;
+      min-width: 135px;
+    }
+
+    .breadcrumbs-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .crumb {
+      color: var(--accent);
+      cursor: pointer;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    .crumb:hover { background: var(--surface-2); }
+    .crumb.active { color: var(--text); cursor: default; font-weight: 600; }
+    .crumb.active:hover { background: transparent; }
+
+    .result-meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .list-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid #1c2940;
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.data-row:hover td { background: rgba(255, 255, 255, 0.025); }
+
+    .item-name {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+      word-break: break-word;
+    }
+    .item-icon { font-size: 1.08rem; flex-shrink: 0; line-height: 1.3; }
+    .item-title { font-weight: 600; color: var(--text); }
+    .item-sub {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      margin-top: 2px;
+    }
+
+    .badges { display: inline-flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge.ok { color: var(--ok); background: var(--ok-bg); }
+    .badge.info { color: var(--accent); background: var(--info-bg); }
+    .badge.warn { color: var(--warn); background: var(--warn-bg); }
+    .badge.danger { color: var(--danger); background: var(--danger-bg); }
+
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .note-row td {
+      background: #0d1526;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 10px 14px 12px 42px;
+      line-height: 1.55;
+    }
+    .note-row strong { color: var(--text); }
+    .note-row code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .empty, .notice {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .notice {
+      background: var(--surface);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      text-align: left;
+      font-size: 0.86rem;
+      color: var(--text);
+      padding: 14px 16px;
+    }
+
+    @media (max-width: 720px) {
+      .hide-sm { display: none; }
+      thead { display: none; }
+      tr.data-row { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid #1c2940; }
+      tr.data-row td { border-bottom: none; padding: 10px 10px; }
+      tr.data-row td.actions-cell { grid-column: 1 / -1; padding-top: 0; }
+      .row-actions { justify-content: flex-start; }
+      .note-row td { padding: 10px 12px; }
+      select.field { flex: 1 1 120px; }
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      border: 1px solid var(--ok);
+      color: var(--ok);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title">
+        <h1>💾 Router Dump Cloud</h1>
+        <p id="statsLine">লোড হচ্ছে...</p>
+      </div>
+      <div class="header-actions">
+        <a id="releasesLink" class="btn" href="#" target="_blank" rel="noopener">📦 Releases</a>
+        <a id="uploadLink" class="btn primary" href="#" target="_blank" rel="noopener">⬆ Release আপলোড (অ্যাডমিন)</a>
+        <a class="btn" href="SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS</a>
+        <a class="btn" href="manifest.csv" target="_blank" rel="noopener">CSV</a>
+        <a class="btn" href="README.md" target="_blank" rel="noopener">README</a>
+      </div>
+    </header>
+
+    <div id="localNotice" class="notice" style="display:none;"></div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input id="searchInput" class="field" type="search" placeholder="সব ফোল্ডারে সার্চ করুন... (যেমন: WR840N, C6, F3, NAND বা SHA-256)">
+      </div>
+      <select id="sizeFilter" class="field" aria-label="সাইজ ফিল্টার">
+        <option value="">সব সাইজ</option>
+        <option value="small">1–2 MB</option>
+        <option value="4">4 MB</option>
+        <option value="mid">8–16 MB</option>
+        <option value="nand">NAND (132 MB+)</option>
+      </select>
+      <select id="tagFilter" class="field" aria-label="স্ট্যাটাস ফিল্টার">
+        <option value="">সব স্ট্যাটাস</option>
+        <option value="cleaned">পাসওয়ার্ড ক্লিন</option>
+        <option value="donor">Donor ART</option>
+        <option value="warn">সতর্কতা নোট</option>
+      </select>
+    </div>
+
+    <div class="breadcrumbs-row">
+      <div id="breadcrumbs" class="breadcrumbs"></div>
+      <div id="resultMeta" class="result-meta"></div>
+    </div>
+
+    <div class="list-card">
+      <table>
+        <thead>
+          <tr>
+            <th>নাম</th>
+            <th>সাইজ</th>
+            <th class="hide-sm">স্ট্যাটাস</th>
+            <th style="text-align:right;">অ্যাকশন</th>
+          </tr>
+        </thead>
+        <tbody id="fileList">
+          <tr><td colspan="4" class="empty">লোড হচ্ছে...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <span>সতর্কতা: ফ্ল্যাশ করার আগে মূল চিপের ব্যাকআপ নেবেন ও হার্ডওয়্যার ভার্সন (v1/v2/v4/v5/v6) মিলিয়ে নেবেন।</span>
+      <span id="releaseBadge"></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">কপি হয়েছে</div>
+
+  <script>
+    const statsLine = document.getElementById('statsLine');
+    const breadcrumbsEl = document.getElementById('breadcrumbs');
+    const resultMetaEl = document.getElementById('resultMeta');
+    const fileListEl = document.getElementById('fileList');
+    const searchInput = document.getElementById('searchInput');
+    const sizeFilter = document.getElementById('sizeFilter');
+    const tagFilter = document.getElementById('tagFilter');
+    const toastEl = document.getElementById('toast');
+
+    let allItems = [];
+    let releaseBase = '';
+    let currentPath = '';
+    const openNotes = new Set();
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function fmtBytes(b) {
+      if (!b) return '0 B';
+      const u = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.min(Math.floor(Math.log(b) / Math.log(1024)), u.length - 1);
+      return `${(b / Math.pow(1024, i)).toFixed(i === 0 ? 0 : (b % (1024 * 1024) === 0 ? 0 : 2))} ${u[i]}`;
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1900);
+    }
+
+    function detectRepo(data) {
+      const host = window.location.hostname;
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const seg = window.location.pathname.split('/').filter(Boolean)[0];
+        if (owner && seg) return { owner, repo: seg };
+      }
+      return { owner: data.defaultOwner, repo: data.defaultRepo };
+    }
+
+    function matchFilters(it) {
+      const size = sizeFilter.value;
+      const tag = tagFilter.value;
+      if (size === 'small' && it.sizeMB > 2) return false;
+      if (size === '4' && it.sizeMB !== 4) return false;
+      if (size === 'mid' && (it.sizeMB < 8 || it.sizeMB > 32)) return false;
+      if (size === 'nand' && it.sizeMB < 64) return false;
+      if (tag === 'cleaned' && !it.isCleaned) return false;
+      if (tag === 'donor' && !it.isDonorArt) return false;
+      if (tag === 'warn' && !it.isWarning) return false;
+      return true;
+    }
+
+    function renderBadges(it) {
+      const badges = [];
+      if (it.isNand) badges.push('<span class="badge info">NAND</span>');
+      if (it.isDonorArt) badges.push('<span class="badge warn">Donor ART</span>');
+      if (it.isCleaned && !it.isDonorArt) badges.push('<span class="badge ok">Password Cleaned</span>');
+      if (!it.isCleaned && !it.isWarning) badges.push('<span class="badge ok">Clean</span>');
+      if (it.isWarning) badges.push('<span class="badge danger">Verify PCB</span>');
+      return badges.join('');
+    }
+
+    function renderBreadcrumbs(isFiltered) {
+      if (isFiltered) {
+        breadcrumbsEl.innerHTML = `<span class="crumb" data-path="">🏠 হোম</span> <span>›</span> <span class="crumb active">সার্চ / ফিল্টার ফলাফল</span>`;
+        return;
+      }
+      const parts = currentPath ? currentPath.split('/') : [];
+      let html = `<span class="crumb ${parts.length === 0 ? 'active' : ''}" data-path="">🏠 হোম</span>`;
+      let acc = '';
+      parts.forEach((p, idx) => {
+        acc = acc ? `${acc}/${p}` : p;
+        const active = idx === parts.length - 1 ? 'active' : '';
+        html += ` <span>›</span> <span class="crumb ${active}" data-path="${esc(acc)}">${esc(p)}</span>`;
+      });
+      breadcrumbsEl.innerHTML = html;
+    }
+
+    function buildDirEntries(baseRel) {
+      const prefix = baseRel ? `${baseRel}/` : '';
+      const dirs = new Map();
+      const files = [];
+
+      for (const it of allItems) {
+        if (!it.relPath.startsWith(prefix)) continue;
+        const rest = it.relPath.slice(prefix.length);
+        const slash = rest.indexOf('/');
+        if (slash === -1) {
+          files.push(it);
+        } else {
+          const dirName = rest.slice(0, slash);
+          const dirPath = prefix + dirName;
+          if (!dirs.has(dirName)) dirs.set(dirName, { name: dirName, relPath: dirPath, fileCount: 0, totalBytes: 0 });
+          const d = dirs.get(dirName);
+          d.fileCount++;
+          d.totalBytes += it.sizeBytes;
+        }
+      }
+
+      const dirArr = [...dirs.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+      files.sort((a, b) => a.file.localeCompare(b.file, undefined, { numeric: true, sensitivity: 'base' }));
+      return { dirs: dirArr, files };
+    }
+
+    function renderFileRow(it, showPath) {
+      const dlUrl = `${releaseBase}${encodeURIComponent(it.file)}`;
+      const isOpen = openNotes.has(it.relPath);
+      const pathSub = showPath ? `<span class="item-sub">${esc(it.relPath)}</span>` : '';
+      const badges = renderBadges(it);
+
+      let html = `
+        <tr class="data-row">
+          <td>
+            <div class="item-name" data-note="${esc(it.relPath)}">
+              <span class="item-icon">💾</span>
+              <div>
+                <span class="item-title">${esc(it.file)}</span>
+                ${pathSub}
+              </div>
+            </div>
+          </td>
+          <td class="num">${esc(fmtBytes(it.sizeBytes))}</td>
+          <td class="hide-sm"><div class="badges">${badges}</div></td>
+          <td class="actions-cell">
+            <div class="row-actions">
+              <a class="btn sm primary" href="${esc(dlUrl)}" target="_blank" rel="noopener">ডাউনলোড</a>
+              <button class="btn sm" type="button" data-sha="${esc(it.sha256)}">SHA256</button>
+              <button class="btn sm" type="button" data-note="${esc(it.relPath)}">${isOpen ? 'লুকান' : 'নোট'}</button>
+            </div>
+          </td>
+        </tr>
+      `;
+
+      if (isOpen) {
+        html += `
+          <tr class="note-row">
+            <td colspan="4">
+              <div><strong>টাইপ:</strong> ${esc(it.type)} &nbsp;|&nbsp; <strong>ব্র্যান্ড:</strong> ${esc(it.brand)}</div>
+              <div><strong>পাসওয়ার্ড স্ট্যাটাস:</strong> ${esc(it.passwordStatus)}</div>
+              <div><strong>নোট:</strong> ${esc(it.note)}</div>
+              <div><strong>SHA-256:</strong> <code>${esc(it.sha256)}</code></div>
+            </td>
+          </tr>
+        `;
+      }
+      return html;
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const isFiltered = Boolean(q || sizeFilter.value || tagFilter.value);
+      renderBreadcrumbs(isFiltered);
+
+      if (isFiltered) {
+        const matched = allItems.filter(it => {
+          if (!matchFilters(it)) return false;
+          if (!q) return true;
+          const hay = `${it.brand} ${it.folder} ${it.file} ${it.relPath} ${it.type} ${it.sha256} ${it.note}`.toLowerCase();
+          return hay.includes(q);
+        }).sort((a, b) => a.relPath.localeCompare(b.relPath, undefined, { numeric: true, sensitivity: 'base' }));
+
+        resultMetaEl.textContent = `${matched.length} / ${allItems.length} ফাইল`;
+        if (!matched.length) {
+          fileListEl.innerHTML = `<tr><td colspan="4" class="empty">কোনো মিল পাওয়া যায়নি। অন্য কিওয়ার্ড দিয়ে সার্চ করুন।</td></tr>`;
+          return;
+        }
+        fileListEl.innerHTML = matched.map(it => renderFileRow(it, true)).join('');
+        return;
+      }
+
+      const { dirs, files } = buildDirEntries(currentPath);
+      resultMetaEl.textContent = `${dirs.length} ফোল্ডার · ${files.length} ফাইল`;
+
+      if (!dirs.length && !files.length) {
+        fileListEl.innerHTML = `<tr><td colspan="4" class="empty">এই ফোল্ডারে কোনো ফাইল নেই।</td></tr>`;
+        return;
+      }
+
+      const dirRows = dirs.map(d => `
+        <tr class="data-row">
+          <td>
+            <div class="item-name" data-open="${esc(d.relPath)}">
+              <span class="item-icon">📁</span>
+              <div><span class="item-title">${esc(d.name)}</span></div>
+            </div>
+          </td>
+          <td class="num">${esc(fmtBytes(d.totalBytes))}</td>
+          <td class="num hide-sm">${d.fileCount} ফাইল</td>
+          <td class="actions-cell">
+            <div class="row-actions">
+              <button class="btn sm" type="button" data-open="${esc(d.relPath)}">খুলুন</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      const fileRows = files.map(it => renderFileRow(it, false)).join('');
+      fileListEl.innerHTML = dirRows + fileRows;
+    }
+
+    breadcrumbsEl.addEventListener('click', (e) => {
+      const c = e.target.closest('.crumb');
+      if (!c || c.classList.contains('active')) return;
+      searchInput.value = '';
+      sizeFilter.value = '';
+      tagFilter.value = '';
+      currentPath = c.dataset.path || '';
+      window.location.hash = currentPath ? encodeURIComponent(currentPath) : '';
+      render();
+    });
+
+    fileListEl.addEventListener('click', async (e) => {
+      const openEl = e.target.closest('[data-open]');
+      if (openEl) {
+        currentPath = openEl.dataset.open;
+        window.location.hash = encodeURIComponent(currentPath);
+        render();
+        return;
+      }
+      const noteEl = e.target.closest('[data-note]');
+      if (noteEl) {
+        const key = noteEl.dataset.note;
+        if (openNotes.has(key)) openNotes.delete(key);
+        else openNotes.add(key);
+        render();
+        return;
+      }
+      const shaEl = e.target.closest('[data-sha]');
+      if (shaEl) {
+        const sha = shaEl.dataset.sha;
+        try {
+          await navigator.clipboard.writeText(sha);
+          showToast('SHA-256 কপি হয়েছে');
+        } catch {
+          prompt('SHA-256 কপি করুন:', sha);
+        }
+      }
+    });
+
+    [searchInput, sizeFilter, tagFilter].forEach(el => el.addEventListener('input', render));
+
+    window.addEventListener('hashchange', () => {
+      currentPath = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+      render();
+    });
+
+    async function init() {
+      try {
+        const res = await fetch('dumps.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allItems = data.items;
+
+        const { owner, repo } = detectRepo(data);
+        const tag = data.releaseTag || 'v1.0.0';
+        releaseBase = `https://github.com/${owner}/${repo}/releases/download/${tag}/`;
+
+        document.getElementById('releasesLink').href = `https://github.com/${owner}/${repo}/releases/tag/${tag}`;
+        document.getElementById('uploadLink').href = `https://github.com/${owner}/${repo}/releases/edit/${tag}`;
+        document.getElementById('releaseBadge').textContent = `Release: ${owner}/${repo}@${tag}`;
+
+        const topFolders = new Set(allItems.map(i => i.relPath.split('/')[0])).size;
+        statsLine.textContent = `${data.totalFiles}টি ফুল .bin ডাম্প · ${topFolders}টি মূল ফোল্ডার · ${data.totalMB} MB · 0 Threats`;
+
+        if (window.location.hash) currentPath = decodeURIComponent(window.location.hash.slice(1));
+        render();
+      } catch (err) {
+        const notice = document.getElementById('localNotice');
+        notice.style.display = 'block';
+        notice.innerHTML = '<strong>তথ্য লোড করা যায়নি:</strong> সরাসরি <code>file://</code> দিয়ে খুললে ব্রাউজার <code>dumps.json</code> ব্লক করে। GitHub Pages-এ ডিপ্লয় করলে বা লোকাল সার্ভারে খুললে সম্পূর্ণ ফোল্ডার ব্রাউজার কাজ করবে।';
+        fileListEl.innerHTML = `<tr><td colspan="4" class="empty">ডেটা লোড হয়নি।</td></tr>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
