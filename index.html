@@ -504,18 +504,35 @@
       return html;
     }
 
+    function searchScore(it, q) {
+      const folder = it.folder.toLowerCase();
+      const file = it.file.toLowerCase();
+      const brand = it.brand.toLowerCase();
+      const rel = it.relPath.toLowerCase();
+      const meta = `${it.type} ${it.note} ${it.ch341aChip || ''}`.toLowerCase();
+      const sha = it.sha256.toLowerCase();
+      const isHexQuery = /^[0-9a-f]{6,}$/.test(q);
+
+      if (folder === q || folder.startsWith(q) || file.startsWith(q)) return 0;
+      if (folder.includes(q) || file.includes(q)) return 1;
+      if (brand.includes(q) || rel.includes(q)) return 2;
+      if (meta.includes(q)) return 3;
+      if (isHexQuery && sha.includes(q)) return 4;
+      return -1;
+    }
+
     function render() {
       const q = searchInput.value.trim().toLowerCase();
       const isFiltered = Boolean(q || sizeFilter.value || tagFilter.value);
       renderBreadcrumbs(isFiltered);
 
       if (isFiltered) {
-        const matched = allItems.filter(it => {
-          if (!matchFilters(it)) return false;
-          if (!q) return true;
-          const hay = `${it.brand} ${it.folder} ${it.file} ${it.relPath} ${it.type} ${it.sha256} ${it.note}`.toLowerCase();
-          return hay.includes(q);
-        }).sort((a, b) => a.relPath.localeCompare(b.relPath, undefined, { numeric: true, sensitivity: 'base' }));
+        const matched = allItems
+          .filter(matchFilters)
+          .map(it => ({ it, score: q ? searchScore(it, q) : 0 }))
+          .filter(x => x.score >= 0)
+          .sort((a, b) => a.score - b.score || a.it.relPath.localeCompare(b.it.relPath, undefined, { numeric: true, sensitivity: 'base' }))
+          .map(x => x.it);
 
         resultMetaEl.textContent = `${matched.length} / ${allItems.length} ফাইল`;
         if (!matched.length) {
